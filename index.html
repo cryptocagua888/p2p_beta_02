@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P2P Libre - Sin KYC</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1e88e5;
+            --secondary: #0d47a1;
+            --success: #4caf50;
+            --warning: #ff9800;
+            --danger: #f44336;
+            --light: #f5f5f5;
+            --dark: #212121;
+            --gray: #757575;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .logo i {
+            font-size: 2rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+        
+        nav a:hover {
+            opacity: 0.8;
+        }
+        
+        .user-actions {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid white;
+            color: white;
+        }
+        
+        .btn-success {
+            background-color: var(--success);
+            color: white;
+        }
+        
+        .btn-danger {
+            background-color: var(--danger);
+            color: white;
+        }
+        
+        .btn-warning {
+            background-color: var(--warning);
+            color: white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .main-content {
+            display: flex;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .filters-sidebar {
+            flex: 0 0 300px;
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .orders-container {
+            flex: 1;
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .section-title {
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+            font-size: 1.2rem;
+            color: var(--secondary);
+        }
+        
+        .filter-group {
+            margin-bottom: 20px;
+        }
+        
+        .filter-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .filter-select, .filter-input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background-color: white;
+        }
+        
+        .orders-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .create-order-btn {
+            background-color: var(--success);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 4px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .orders-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .orders-table th {
+            text-align: left;
+            padding: 12px 15px;
+            background-color: #f5f7fa;
+            color: var(--gray);
+            font-weight: 500;
+        }
+        
+        .orders-table td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .order-buy {
+            color: var(--success);
+            font-weight: 500;
+        }
+        
+        .order-sell {
+            color: var(--danger);
+            font-weight: 500;
+        }
+        
+        .trader-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .trader-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .trader-rating {
+            color: var(--warning);
+            font-size: 0.9rem;
+        }
+        
+        .exchange-direction {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 5px 0;
+        }
+        
+        .exchange-arrow {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .exchange-item {
+            background-color: #e3f2fd;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+        
+        .payment-methods {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+        
+        .payment-method {
+            background-color: #e3f2fd;
+            color: var(--primary);
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+        
+        .order-action {
+            background-color: var(--primary);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            text-align: center;
+            transition: background-color 0.3s;
+        }
+        
+        .order-action:hover {
+            background-color: var(--secondary);
+        }
+        
+        .status-pending {
+            background-color: var(--warning);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+        
+        .status-approved {
+            background-color: var(--success);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+        
+        .status-rejected {
+            background-color: var(--danger);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        .admin-panel {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .admin-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 30px 0;
+            margin-top: 40px;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section li {
+            margin-bottom: 8px;
+        }
+        
+        .footer-section a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            color: #aaa;
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .filters-sidebar {
+                flex: none;
+            }
+            
+            .orders-table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .admin-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-exchange-alt"></i>
+                    <span>P2P Libre - Sin KYC</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="nav-public">Mercado P2P</a></li>
+                        <li><a href="#" class="nav-admin" style="display:none;">Panel Admin</a></li>
+                    </ul>
+                </nav>
+                <div class="user-actions">
+                    <button class="btn btn-outline" id="showAdmin">Acceso Admin</button>
+                    <button class="btn btn-primary" id="openCreateOrder">
+                        <i class="fas fa-plus"></i>
+                        Crear Publicación
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Panel Público -->
+        <div id="publicPanel">
+            <div class="main-content">
+                <!-- Filtros -->
+                <div class="filters-sidebar">
+                    <h2 class="section-title">Filtros</h2>
+                    
+                    <div class="filter-group">
+                        <label for="offerAsset">Activo que Ofrecen</label>
+                        <input type="text" id="offerAsset" class="filter-input" placeholder="Ej: USD Zelle, USDT Binance...">
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="requestAsset">Activo que Piden</label>
+                        <input type="text" id="requestAsset" class="filter-input" placeholder="Ej: USD Efectivo, USDT Bitget...">
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="orderType">Tipo de Operación</label>
+                        <select id="orderType" class="filter-select">
+                            <option value="all">Todas las operaciones</option>
+                            <option value="buy">Quiero Comprar</option>
+                            <option value="sell">Quiero Vender</option>
+                            <option value="exchange">Intercambio</option>
+                        </select>
+                    </div>
+                    
+                    <button id="applyFilters" class="btn btn-primary" style="width: 100%;">Aplicar Filtros</button>
+                    <button id="resetFilters" class="btn btn-outline" style="width: 100%; margin-top: 10px; color: var(--gray); border-color: var(--gray);">Restablecer</button>
+                </div>
+                
+                <!-- Lista de Órdenes -->
+                <div class="orders-container">
+                    <div class="orders-header">
+                        <h2 class="section-title">Intercambios Disponibles</h2>
+                        <div class="create-order-btn" id="openCreateOrderMobile">
+                            <i class="fas fa-plus"></i>
+                            Crear Publicación
+                        </div>
+                    </div>
+                    
+                    <div id="loadingMessage" style="text-align: center; padding: 40px;">
+                        <i class="fas fa-spinner fa-spin"></i> Cargando órdenes...
+                    </div>
+                    
+                    <table class="orders-table" id="ordersTable" style="display: none;">
+                        <thead>
+                            <tr>
+                                <th>Trader</th>
+                                <th>Intercambio</th>
+                                <th>Tipo</th>
+                                <th>Tasa</th>
+                                <th>Límites</th>
+                                <th>Método</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersTableBody">
+                            <!-- Las órdenes se cargarán aquí desde Sheets -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel Admin (oculto inicialmente) -->
+        <div id="adminPanel" style="display: none;">
+            <div class="admin-panel">
+                <h2 class="section-title">Panel de Administración</h2>
+                <div class="filter-group">
+                    <input type="password" id="adminKey" class="filter-input" placeholder="Clave de administración">
+                    <button id="loadAdminOrders" class="btn btn-primary" style="width: 100%; margin-top: 10px;">
+                        <i class="fas fa-sync-alt"></i> Cargar Órdenes
+                    </button>
+                </div>
+                
+                <div id="adminOrdersContainer">
+                    <!-- Las órdenes para aprobar se cargarán aquí -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para crear orden -->
+    <div class="modal" id="createOrderModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Crear Nueva Publicación</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="createOrderForm">
+                <div class="form-group">
+                    <label for="traderName">Tu Nombre o Alias</label>
+                    <input type="text" id="traderName" class="filter-input" placeholder="Ej: CryptoTrader" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="contactInfo">Contacto (WhatsApp/Telegram/Email)</label>
+                    <input type="text" id="contactInfo" class="filter-input" 
+                           placeholder="Ej: +1234567890, @usuario_telegram, email@ejemplo.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="orderTypeSelect">Tipo de Publicación</label>
+                    <select id="orderTypeSelect" class="filter-select" required>
+                        <option value="buy">Quiero Comprar</option>
+                        <option value="sell">Quiero Vender</option>
+                        <option value="exchange">Intercambio Directo</option>
+                    </select>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="offerAssetInput">Ofrezco</label>
+                        <input type="text" id="offerAssetInput" class="filter-input" placeholder="Ej: USD Zelle, USDT Binance" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="requestAssetInput">Pido</label>
+                        <input type="text" id="requestAssetInput" class="filter-input" placeholder="Ej: USD Efectivo, USDT Bitget" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="exchangeRate">Tasa de Cambio</label>
+                        <input type="text" id="exchangeRate" class="filter-input" placeholder="Ej: 1:1, 0.99, 1.02" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="paymentMethodSelect">Método de Pago</label>
+                        <select id="paymentMethodSelect" class="filter-select" required>
+                            <option value="Zelle">Zelle</option>
+                            <option value="PayPal">PayPal</option>
+                            <option value="Transferencia Bancaria">Transferencia Bancaria</option>
+                            <option value="Efectivo">Efectivo</option>
+                            <option value="Criptomoneda">Criptomoneda</option>
+                            <option value="Otro">Otro</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="minAmountInput">Monto Mínimo</label>
+                        <input type="number" id="minAmountInput" class="filter-input" placeholder="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="maxAmountInput">Monto Máximo</label>
+                        <input type="number" id="maxAmountInput" class="filter-input" placeholder="Sin límite">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="orderDescription">Descripción (Opcional)</label>
+                    <textarea id="orderDescription" class="filter-input" rows="3" placeholder="Detalles adicionales sobre el intercambio..."></textarea>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Publicar Intercambio</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>P2P Libre - Sin KYC</h3>
+                    <p>Plataforma libre para intercambio de cualquier activo entre usuarios. Sin KYC requerido.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul>
+                        <li><a href="#">Mercado P2P</a></li>
+                        <li><a href="#">Cómo funciona</a></li>
+                        <li><a href="#">Términos de uso</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contacto Admin</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> cryptocagua@gmail.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2023 P2P Libre. Intercambios entre usuarios. Admin supervisa publicaciones.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // CONFIGURACIÓN - REEMPLAZA CON TU URL DE APPS SCRIPT
+        const APP_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxxH74cyWdDbUXD19NOePuHh8PUP05Ckumj9C_xbcpWoYeeeBmrT4nyD1Hl2E9GvBZRfw/exec';
+
+        // =============================================
+        // FUNCIONES PRINCIPALES - CORREGIDAS
+        // =============================================
+
+        // Función para cargar órdenes desde Google Sheets
+        async function loadOrders() {
+            try {
+                showLoading(true);
+                console.log('Cargando órdenes desde:', APP_SCRIPT_URL);
+                const response = await fetch(`${APP_SCRIPT_URL}?action=getOrders`);
+                const data = await response.json();
+                
+                console.log('Datos recibidos:', data);
+                
+                if (data.orders) {
+                    displayOrders(data.orders);
+                } else {
+                    showError('Error cargando órdenes: ' + (data.error || 'Desconocido'));
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                showError('Error de conexión: ' + error.message);
+            }
+        }
+
+        // Función para mostrar órdenes en la tabla - CORREGIDA
+        function displayOrders(orders) {
+            const tableBody = document.getElementById('ordersTableBody');
+            const table = document.getElementById('ordersTable');
+            const loading = document.getElementById('loadingMessage');
+            
+            console.log('Mostrando órdenes:', orders);
+            
+            tableBody.innerHTML = '';
+            
+            if (!orders || orders.length === 0) {
+                loading.innerHTML = 'No hay intercambios disponibles en este momento';
+                table.style.display = 'none';
+                return;
+            }
+            
+            loading.style.display = 'none';
+            table.style.display = 'table';
+            
+            orders.forEach((order, index) => {
+                const row = document.createElement('tr');
+                
+                const typeClass = order.type === 'buy' ? 'order-buy' : 
+                                order.type === 'sell' ? 'order-sell' : 'order-buy';
+                const typeText = order.type === 'buy' ? 'Comprar' : 
+                               order.type === 'sell' ? 'Vender' : 'Intercambiar';
+                
+                const stars = '★'.repeat(Math.floor(order.rating)) + 
+                             (order.rating % 1 >= 0.5 ? '½' : '') + 
+                             '☆'.repeat(5 - Math.ceil(order.rating));
+                
+                // Determinar el texto y acción del botón según el tipo de contacto
+                const contactInfo = order.contact_info ? order.contact_info.toString() : '';
+                let buttonText = 'Intercambiar';
+                let buttonAction = 'contactar';
+                
+                if (contactInfo.includes('@') && !contactInfo.includes('@gmail')) {
+                    buttonText = '📱 Telegram';
+                    buttonAction = 'telegram';
+                } else if (contactInfo.includes('+') || /^\d+$/.test(contactInfo)) {
+                    buttonText = '📞 WhatsApp';
+                    buttonAction = 'whatsapp';
+                } else if (contactInfo.includes('@')) {
+                    buttonText = '✉️ Email';
+                    buttonAction = 'email';
+                }
+                
+                row.innerHTML = `
+                    <td>
+                        <div class="trader-info">
+                            <div class="trader-avatar">${order.trader ? order.trader.charAt(0) : 'U'}</div>
+                            <div>
+                                <div>${order.trader || 'Usuario'}</div>
+                                <div class="trader-rating">${stars} (${order.trades || 0})</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="exchange-direction">
+                            <span class="exchange-item">${order.offer || 'N/A'}</span>
+                            <span class="exchange-arrow">→</span>
+                            <span class="exchange-item">${order.request || 'N/A'}</span>
+                        </div>
+                        <div style="font-size: 0.8rem; color: var(--gray); margin-top: 5px;">
+                            ${order.description || 'Sin descripción adicional'}
+                        </div>
+                    </td>
+                    <td><span class="${typeClass}">${typeText}</span></td>
+                    <td>${order.rate || 'N/A'}</td>
+                    <td>${order.limits || 'N/A'}</td>
+                    <td>
+                        <div class="payment-methods">
+                            <span class="payment-method">${order.paymentMethod || 'N/A'}</span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="order-action" onclick="contactTrader('${order.trader || 'Usuario'}', '${contactInfo}', '${buttonAction}', '${order.offer}', '${order.request}')">
+                            ${buttonText}
+                        </div>
+                    </td>
+                `;
+                
+                tableBody.appendChild(row);
+            });
+            
+            console.log('Tabla actualizada con', orders.length, 'órdenes');
+        }
+
+        // Función para contactar al trader - CORREGIDA
+        function contactTrader(traderName, contactInfo, action, offer, request) {
+            console.log('Contactando trader:', traderName, contactInfo, action);
+            
+            if (!contactInfo || contactInfo === 'undefined' || contactInfo === 'null') {
+                alert('⚠️ Este trader no tiene información de contacto disponible');
+                return;
+            }
+            
+            let url = '';
+            let message = `Hola ${traderName}! Me interesa tu intercambio: ${offer} → ${request}. ¿Está aún disponible?`;
+            
+            // Limpiar el contacto
+            const cleanContact = contactInfo.toString().trim();
+            
+            switch(action) {
+                case 'whatsapp':
+                    // Para números (584243153838)
+                    const cleanNumber = cleanContact.replace(/[^\d+]/g, '');
+                    // Asegurar que tenga el formato +58...
+                    const formattedNumber = cleanNumber.startsWith('+') ? cleanNumber : 
+                                          cleanNumber.startsWith('58') ? `+${cleanNumber}` : `+58${cleanNumber}`;
+                    url = `https://wa.me/${formattedNumber}?text=${encodeURIComponent(message)}`;
+                    break;
+                    
+                case 'telegram':
+                    // Limpiar username (quitar @ si existe)
+                    const cleanUsername = cleanContact.replace('@', '');
+                    url = `https://t.me/${cleanUsername}`;
+                    break;
+                    
+                case 'email':
+                    url = `mailto:${cleanContact}?subject=Intercambio P2P: ${offer} → ${request}&body=${encodeURIComponent(message)}`;
+                    break;
+                    
+                default:
+                    // Si no reconocemos el tipo, mostramos la info
+                    alert(`📞 Contacta a ${traderName}: ${cleanContact}\n\nMensaje sugerido:\n${message}`);
+                    return;
+            }
+            
+            console.log('URL de contacto:', url);
+            // Abrir en nueva pestaña
+            window.open(url, '_blank');
+        }
+
+        // Función para crear nueva orden
+        async function createOrder(orderData) {
+            try {
+                console.log('Enviando datos:', orderData);
+                
+                const params = new URLSearchParams();
+                params.append('action', 'createOrder');
+                params.append('trader', orderData.trader);
+                params.append('contact_info', orderData.contact_info);
+                params.append('type', orderData.type);
+                params.append('offer', orderData.offer);
+                params.append('request', orderData.request);
+                params.append('rate', orderData.rate);
+                params.append('minAmount', orderData.minAmount);
+                params.append('maxAmount', orderData.maxAmount || '');
+                params.append('paymentMethod', orderData.paymentMethod);
+                params.append('description', orderData.description || '');
+
+                const response = await fetch(APP_SCRIPT_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: params
+                });
+
+                const data = await response.json();
+                console.log('Respuesta del servidor:', data);
+                return data;
+            } catch (error) {
+                console.error('Error creando orden:', error);
+                return {success: false, error: 'Error de conexión: ' + error.message};
+            }
+        }
+
+        // =============================================
+        // FUNCIONES DEL PANEL ADMIN
+        // =============================================
+
+        async function loadAdminOrders() {
+            const adminKey = document.getElementById('adminKey').value;
+            
+            if (!adminKey) {
+                alert('Ingresa la clave de administración');
+                return;
+            }
+
+            try {
+                const container = document.getElementById('adminOrdersContainer');
+                container.innerHTML = '<div style="text-align: center; padding: 20px;"><i class="fas fa-spinner fa-spin"></i> Cargando órdenes...</div>';
+                
+                const response = await fetch(`${APP_SCRIPT_URL}?action=getOrdersAdmin&admin_key=${encodeURIComponent(adminKey)}`);
+                const data = await response.json();
+                
+                if (data.orders) {
+                    displayAdminOrders(data.orders);
+                } else {
+                    container.innerHTML = `<div style="color: var(--danger); text-align: center; padding: 20px;">
+                        Error: ${data.error || 'No se pudieron cargar las órdenes'}
+                    </div>`;
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                const container = document.getElementById('adminOrdersContainer');
+                container.innerHTML = `<div style="color: var(--danger); text-align: center; padding: 20px;">
+                    Error de conexión: ${error.message}
+                </div>`;
+            }
+        }
+
+        function displayAdminOrders(orders) {
+            const container = document.getElementById('adminOrdersContainer');
+            container.innerHTML = '';
+
+            if (orders.length === 0) {
+                container.innerHTML = '<div style="text-align: center; padding: 20px; color: var(--gray);">No hay órdenes pendientes</div>';
+                return;
+            }
+
+            orders.forEach(order => {
+                const orderDiv = document.createElement('div');
+                orderDiv.className = 'admin-order';
+                orderDiv.style.cssText = 'border: 1px solid #ddd; padding: 15px; margin: 10px 0; border-radius: 8px;';
+                
+                const statusClass = order.admin_approved === 'approved' ? 'status-approved' :
+                                  order.admin_approved === 'rejected' ? 'status-rejected' : 'status-pending';
+                const statusText = order.admin_approved === 'approved' ? 'Aprobado' :
+                                 order.admin_approved === 'rejected' ? 'Rechazado' : 'Pendiente';
+
+                orderDiv.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px;">
+                        <div style="flex: 1;">
+                            <h4 style="margin: 0 0 5px 0;">${order.trader || 'Usuario'} - ${order.type || 'N/A'}</h4>
+                            <p style="margin: 5px 0;"><strong>Contacto:</strong> ${order.contact_info || 'No proporcionado'}</p>
+                            <p style="margin: 5px 0;"><strong>Ofrece:</strong> ${order.offer || 'N/A'} → <strong>Pide:</strong> ${order.request || 'N/A'}</p>
+                            <p style="margin: 5px 0;"><strong>Tasa:</strong> ${order.rate || 'N/A'} | <strong>Límites:</strong> ${order.limits || 'N/A'}</p>
+                            <p style="margin: 5px 0;"><strong>Método:</strong> ${order.paymentMethod || 'N/A'}</p>
+                            <p style="margin: 5px 0;"><strong>Descripción:</strong> ${order.description || 'N/A'}</p>
+                            <p style="margin: 5px 0;"><strong>Creado:</strong> ${order.created_at ? new Date(order.created_at).toLocaleDateString() : 'N/A'}</p>
+                            <p style="margin: 5px 0;"><strong>ID:</strong> ${order.id || 'N/A'}</p>
+                        </div>
+                        <div>
+                            <span class="${statusClass}">${statusText}</span>
+                        </div>
+                    </div>
+                    ${order.admin_approved === 'pending' ? `
+                    <div class="admin-actions" style="display: flex; gap: 10px; margin-top: 10px;">
+                        <button class="btn btn-success" onclick="approveOrder('${order.id}')">Aprobar</button>
+                        <button class="btn btn-danger" onclick="rejectOrder('${order.id}')">Rechazar</button>
+                    </div>
+                    ` : ''}
+                `;
+                
+                container.appendChild(orderDiv);
+            });
+        }
+
+        async function approveOrder(orderId) {
+            const adminKey = document.getElementById('adminKey').value;
+            try {
+                const response = await fetch(`${APP_SCRIPT_URL}?action=approveOrder&admin_key=${encodeURIComponent(adminKey)}&order_id=${encodeURIComponent(orderId)}`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    alert('Orden aprobada correctamente');
+                    loadAdminOrders();
+                } else {
+                    alert('Error: ' + (data.error || 'Desconocido'));
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Error de conexión: ' + error.message);
+            }
+        }
+
+        async function rejectOrder(orderId) {
+            const adminKey = document.getElementById('adminKey').value;
+            try {
+                const response = await fetch(`${APP_SCRIPT_URL}?action=rejectOrder&admin_key=${encodeURIComponent(adminKey)}&order_id=${encodeURIComponent(orderId)}`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    alert('Orden rechazada correctamente');
+                    loadAdminOrders();
+                } else {
+                    alert('Error: ' + (data.error || 'Desconocido'));
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Error de conexión: ' + error.message);
+            }
+        }
+
+        // =============================================
+        // FUNCIONES AUXILIARES
+        // =============================================
+
+        function showLoading(show) {
+            const loading = document.getElementById('loadingMessage');
+            const table = document.getElementById('ordersTable');
+            
+            if (show) {
+                loading.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Cargando órdenes...';
+                loading.style.display = 'block';
+                table.style.display = 'none';
+            }
+        }
+
+        function showError(message) {
+            const loading = document.getElementById('loadingMessage');
+            loading.innerHTML = `<span style="color: var(--danger);">${message}</span>`;
+        }
+
+        function applyFilters() {
+            alert('Los filtros se aplicarán en la próxima actualización');
+            loadOrders();
+        }
+
+        function resetFilters() {
+            document.getElementById('offerAsset').value = '';
+            document.getElementById('requestAsset').value = '';
+            document.getElementById('orderType').value = 'all';
+            loadOrders();
+        }
+
+        // =============================================
+        // INICIALIZACIÓN
+        // =============================================
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Cargar órdenes al iniciar
+            loadOrders();
+            
+            // Configurar modal de creación
+            const modal = document.getElementById('createOrderModal');
+            const openBtns = document.querySelectorAll('#openCreateOrder, #openCreateOrderMobile');
+            const closeBtn = document.querySelector('.close-modal');
+            const form = document.getElementById('createOrderForm');
+
+            openBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    modal.style.display = 'flex';
+                });
+            });
+
+            closeBtn.addEventListener('click', () => {
+                modal.style.display = 'none';
+            });
+
+            window.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+                const orderData = {
+                    trader: document.getElementById('traderName').value,
+                    contact_info: document.getElementById('contactInfo').value,
+                    type: document.getElementById('orderTypeSelect').value,
+                    offer: document.getElementById('offerAssetInput').value,
+                    request: document.getElementById('requestAssetInput').value,
+                    rate: document.getElementById('exchangeRate').value,
+                    minAmount: document.getElementById('minAmountInput').value,
+                    maxAmount: document.getElementById('maxAmountInput').value,
+                    paymentMethod: document.getElementById('paymentMethodSelect').value,
+                    description: document.getElementById('orderDescription').value
+                };
+                
+                const result = await createOrder(orderData);
+                
+                if (result.success) {
+                    alert('¡Publicación creada! Espera la aprobación del admin.');
+                    modal.style.display = 'none';
+                    form.reset();
+                    loadOrders();
+                } else {
+                    alert('Error: ' + (result.error || 'No se pudo crear la publicación'));
+                }
+            });
+
+            // Configurar panel admin
+            document.getElementById('showAdmin').addEventListener('click', () => {
+                document.getElementById('publicPanel').style.display = 'none';
+                document.getElementById('adminPanel').style.display = 'block';
+                document.querySelector('.nav-public').style.display = 'none';
+                document.querySelector('.nav-admin').style.display = 'block';
+            });
+
+            document.querySelector('.nav-admin').addEventListener('click', (e) => {
+                e.preventDefault();
+                document.getElementById('publicPanel').style.display = 'block';
+                document.getElementById('adminPanel').style.display = 'none';
+                document.querySelector('.nav-public').style.display = 'block';
+                document.querySelector('.nav-admin').style.display = 'none';
+            });
+
+            document.querySelector('.nav-public').addEventListener('click', (e) => {
+                e.preventDefault();
+                document.getElementById('publicPanel').style.display = 'block';
+                document.getElementById('adminPanel').style.display = 'none';
+                document.querySelector('.nav-public').style.display = 'block';
+                document.querySelector('.nav-admin').style.display = 'none';
+            });
+
+            // Configurar botón de cargar órdenes admin
+            document.getElementById('loadAdminOrders').addEventListener('click', loadAdminOrders);
+
+            // Configurar filtros
+            document.getElementById('applyFilters').addEventListener('click', applyFilters);
+            document.getElementById('resetFilters').addEventListener('click', resetFilters);
+        });
+    </script>
+</body>
+</html>
